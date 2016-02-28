@@ -14,6 +14,6 @@ First, the Minigame interface:
 
 > public String getName();
 
-> public String getPublicName();
+> public String getFullName();
 
 > public String getDescription();
