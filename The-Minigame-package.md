@@ -13,5 +13,7 @@ The intent is to give programmers who are not interested in the system architect
 First, the Minigame interface:
 
 > public String getName();
+
 > public String getPublicName();
+
 > public String getDescription();
