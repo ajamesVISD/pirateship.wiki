@@ -23,8 +23,11 @@ Once we've written CrazyChess, we need to create a CrazyChessFactory class. This
 ### The MinigameFactory interface:
 
 > public String getName();
+
 > public String getFullName();
+
 > public String getDescription();
+
 > public Minigame newGame();
 
 These methods never vary from one instance of the Minigame to another. This lets us retrieve information about the Minigame without having to make an instance of it. (Why not static methods? Interfaces cannot specify static methods, and we want to rely on interfaces.)
@@ -32,17 +35,25 @@ These methods never vary from one instance of the Minigame to another. This lets
 Let's look at some code for CrazyChess:
 
 > public String getName()  {
+
 >   return "CrazyChess";
+
 > }
 
 > public String getFullName() {
+
 >   return "Crazy Chess 2125: The Chess Game of the Future!";  
+
 > }
 
 > public String getDescription() {
+
 >   return "A game of almost random chess, with commentary and insults.";
+
 > }
 > 	
 > public Minigame newGame() {
+
 >   return new CrazyChess();
+
 > }
