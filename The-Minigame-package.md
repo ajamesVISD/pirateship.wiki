@@ -34,17 +34,13 @@ These methods never vary from one instance of the Minigame to another. This lets
 
 Let's look at some code for CrazyChess:
 
-> public String getName()  {
+    public String getName()  {
+        return "CrazyChess";
+    }
 
->   return "CrazyChess";
-
-> }
-
-> public String getFullName() {
-
->   return "Crazy Chess 2125: The Chess Game of the Future!";  
-
-> }
+    public String getFullName() {
+        return "Crazy Chess 2125: The Chess Game of the Future!";  
+    }
 
 > public String getDescription() {
 
