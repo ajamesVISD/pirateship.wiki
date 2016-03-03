@@ -32,7 +32,9 @@ Once we've written CrazyChess, we need to create a CrazyChessFactory class. This
 
 These methods never vary from one instance of the Minigame to another. This lets us retrieve information about the Minigame without having to make an instance of it. (Why not static methods? Interfaces cannot specify static methods, and we want to rely on interfaces.)
 
-Let's look at some code for CrazyChess:
+Let's look at some code for CrazyChessFactory:
+
+    public class CrazyChessFactory implements MinigameFactory
 
     public String getName()  {
         return "CrazyChess";
@@ -49,3 +51,5 @@ Let's look at some code for CrazyChess:
     public Minigame newGame() {
         return new CrazyChess();
     }
+
+The CrazyChessFactory is useful in advertising the CrazyChess service and, on the user's invocation, returning an instance of CrazyChess.
