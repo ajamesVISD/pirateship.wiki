@@ -25,6 +25,5 @@ In other words, components can work independently, with the points of contact as
 
       manufacturing         buttons      ticket          order
 
-         process                         system
-`
+         process                         system`
 \* It is true that the delivery truck has a list of foods. In this sense the delivery person "knows" something about the kitchen. In software practice, though, this is essentially a different layer. More later.
