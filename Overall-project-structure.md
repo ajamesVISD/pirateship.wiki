@@ -22,7 +22,7 @@ In other words, components can work independently, with the points of contact as
 
     power plant---[I]---deep-fryer---[I]---chef---[I]---waiter---[I]---customer
                    |                  |            |              |
-                 outlet         buttons      ticket system       order
+                 outlet            buttons   ticket system      order
 
 Each `[I]` represents an interface: A standard for how the component to the right will use the one to the left. 
 
