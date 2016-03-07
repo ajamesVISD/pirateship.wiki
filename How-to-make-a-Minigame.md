@@ -24,17 +24,91 @@ The user types "20Q" to start 20 Questions. Now 20 Questions starts up:
     20Q> 750 is too high. Guess again.
 
 And so on. The user and 20Q talk back and forth, including winning or losing or playing again, until the user types:
+
     exit
     20Q> Thanks for playing, you mind reader you!
 
 And we are back into our Location.
 
+So that is how the Minigame works from the user's perspective. Now let's make 20 Questions.
+
 ## How to create a Minigame in two classes
-To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory.
+To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory. The minigame is the game; the factory is an object that can make an instance of the game. (We'll see why we need both shortly.)
 
-Let's take the case of a hypothetical Minigame called CrazyChess. CrazyChess plays a game of chess against the human opponent, printing out the board at each turn. It also plays ridiculous moves and offers random commentary about its "strategy."
+First, we will make a class called TwentyQuestions.java:
 
-To make this masterpiece, we will want to create a class called CrazyChess. It implements the Minigame interface. By implementing this interface, you ensure that Pirateship can pass the user input on to CrazyChess and handle the responses that CrazyChess sends back.
+`
+package org.vashonsd.pirateship.minigame;
+
+import java.util.Random;
+
+public class TwentyQuestions implements Minigame {
+	private int theNumber;
+	private int guessesLeft;
+	
+	public TwentyQuestions() {
+		super();
+		setUpGame();
+	}
+	
+	private void setUpGame() {
+		Random rnd = new Random();
+		theNumber = rnd.nextInt(1000) + 1;
+		guessesLeft = 20;
+	}
+
+	public String Run() {
+		return "I am thinking of a number from 1 to 1,000. What number do you guess?";
+	}
+
+	public String Request(String s) {
+		// TODO Auto-generated method stub
+		int g;
+		try {
+			g = Integer.parseInt(s);
+		} catch (NumberFormatException err) {
+			return "Sorry, you have to enter a number.";
+		}
+
+		if (!(g > 0 && g<1001)) {
+			return "Your number has to be from 1 to 1,000.";
+		} else if (g == theNumber) {
+				setUpGame(); //With this game over, we reset the random in case the player wants to play again.
+				return s + " is correct! I've already thought of another number...";
+		}
+		
+		String response = "";
+		//Now we know we have a valid number that is not the number. So:
+		guessesLeft--;
+		if (g < theNumber) {
+			response = s + " is too low.";
+		} else if (g > theNumber) {
+			response = s + " is too high.";
+		}
+		
+		//If we've run out of guesses, we announce the sad result and run the game again.
+		//Otherwise, we tack on the number of guesses left.
+		if (guessesLeft < 1) {
+			setUpGame();
+			response += "\nYou have run out of guesses! Let's play again.";
+		} else {
+			response += "\nYou have " + guessesLeft + " guesses left.";
+		}
+		return response;
+	}
+
+	public String Exit() {
+		// TODO Auto-generated method stub
+		return "Thanks for playing, you mind reader you.";
+	}
+
+	public String getPrompt() {
+		// TODO Auto-generated method stub
+		return "20Q";
+	}
+
+}
+`
 
 *For now*, all of this happens through Strings. There may come a day in which the main routine and Minigame message each other with objects, so that more information can be piped in and out. But for now we will rely on Strings.
 
