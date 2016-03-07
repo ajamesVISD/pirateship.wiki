@@ -12,10 +12,22 @@ Let's assume that the Player enters a Location and sees that several Minigames a
 
     20Q: I'll pick a number between 1 and 1,000. You have 20 questions to guess it.
     CrazyChess: Rules? Strategies? Who needs 'em!
-    JOTD: Joke of the Day.
+    JotD: Joke of the Day.
     TopNews: The top headlines from Google News
 
+The user types "20Q" to start 20 Questions. Now 20 Questions starts up:
 
+    20Q> I am thinking of a number from 1 to 1,000. What number do you guess?
+    500
+    20Q> 500 is too low. Guess again.
+    750
+    20Q> 750 is too high. Guess again.
+
+And so on. The user and 20Q talk back and forth, including winning or losing or playing again, until the user types:
+    exit
+    20Q> Thanks for playing, you mind reader you!
+
+And we are back into our Location.
 
 ## How to create a Minigame in two classes
 To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory.
