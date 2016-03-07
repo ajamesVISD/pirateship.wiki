@@ -37,8 +37,7 @@ To make your Minigame available to the World, you need to create two files: the 
 
 First, we will make a class called TwentyQuestions.java:
 
-`
-package org.vashonsd.pirateship.minigame;
+`package org.vashonsd.pirateship.minigame;
 
 import java.util.Random;
 
