@@ -1,13 +1,21 @@
 # The Minigame package
 
 ## Overview
-First of all, the name of this package is deceptive. What we're really talking about is a runtime within the main runtime. We could make something fairly serious with this framework: e.g., a bulletin board system. In that context, a "minigame" could be an update from a weather service.
+Minigames are processes that can run independently. Once the Player activates a Minigame, now they are communicating with that Minigame. Sending the word "exit" takes them back out of it and back to moving around in the World.
 
-But "minigame" is an easy metaphor to grasp. Let's say you sail over to a beach and you see a skeleton seated at a chessboard. The system offers that you could play a game of CrazyChess against the skeleton. If you type the accessor ("play chess"), now CrazyChess grabs the message stream with the player. Perhaps when you on the beach if you type "east" you could go to a cabin, for instance. This is not true any more. Now user input goes to CrazyChess, and CrazyChess gets to send its output to the user.
+Minigames give programmers the chance to create standalone programs that show off their skills and creativity.
 
-The magic word is always "exit;" that returns us to the main environment.
+## How Minigames work
+Here is how the Player and the Minigame communicate:
 
-The intent is to give programmers who are not interested in the system architecture a chance to inject some of their programs into the environment.
+Let's assume that the Player enters a Location and sees that several Minigames are available:
+
+    20Q: I'll pick a number between 1 and 1,000. You have 20 questions to guess it.
+    CrazyChess: Rules? Strategies? Who needs 'em!
+    JOTD: Joke of the Day.
+    TopNews: The top headlines from Google News
+
+
 
 ## How to create a Minigame in two classes
 To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory.
