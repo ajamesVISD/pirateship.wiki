@@ -62,7 +62,6 @@ public class TwentyQuestions implements Minigame {
 	}
 
 	public String Request(String s) {
-		// TODO Auto-generated method stub
 		int g;
 		try {
 			g = Integer.parseInt(s);
@@ -98,15 +97,12 @@ public class TwentyQuestions implements Minigame {
 	}
 
 	public String Exit() {
-		// TODO Auto-generated method stub
-		return "Thanks for playing, you mind reader you.";
+	    return "Thanks for playing, you mind reader you.";
 	}
 
 	public String getPrompt() {
-		// TODO Auto-generated method stub
-		return "20Q";
+	    return "20Q";
 	}
-
 }
 `
 
