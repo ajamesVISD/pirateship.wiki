@@ -35,7 +35,9 @@ So that is how the Minigame works from the user's perspective. Now let's make 20
 ## How to create a Minigame in two classes
 To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory. The minigame is the game; the factory is an object that can make an instance of the game. (We'll see why we need both shortly.)
 
-First, we will make a class called TwentyQuestions.java:
+We want to be able to keep a list of the Minigames available
+
+First, we will make a class called TwentyQuestions.java.
 
 `package org.vashonsd.pirateship.minigame;
 
