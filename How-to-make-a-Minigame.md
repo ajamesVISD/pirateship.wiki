@@ -107,9 +107,12 @@ public interface Minigame {
 
 So, four methods. Two of them, Run() and Exit(), return Strings at the start and the end of the Minigame. (They could also be used to set up the game and clean it up, but not necessarily.) GetPrompt() is even simpler: It just returns the characters to put at the beginning of each response from the Minigame.
 
-It's Handle() that does all the work. It takes in a String and sends a String back
+It's Handle() that does all the work. It takes in a String and sends a String back. What happens in between is up to you: It can roll dice, query the internet, think up a bizarre chess move, whatever you want. The only constrain is: It has to be able to take in a String and return a String.
 
-`package org.vashonsd.pirateship.minigame;
+Let's look at the code for the real TwentyQuestions implementation:
+
+```java
+package org.vashonsd.pirateship.minigame;
 
 import java.util.Random;
 
@@ -175,7 +178,7 @@ public class TwentyQuestions implements Minigame {
 	    return "20Q";
 	}
 }
-`
+```
 
 *For now*, all of this happens through Strings. There may come a day in which the main routine and Minigame message each other with objects, so that more information can be piped in and out. But for now we will rely on Strings.
 
