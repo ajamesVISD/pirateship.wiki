@@ -32,7 +32,7 @@ And we are back into our Location.
 
 So that is how the Minigame works from the user's perspective. Now let's make 20 Questions.
 
-## How to create a Minigame in two classes
+## The Minigame interface
 To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory. The minigame is the game; the factory is an object that can make an instance of the game. (We'll see why we need both shortly.)
 
 We want to be able to keep a list of the Minigames available
@@ -44,39 +44,16 @@ Any Minigame has to implement the Minigame interface. Let's look at that interfa
 ```java
 package org.vashonsd.pirateship.minigame;
 
-/**
- * @author andy
- * The Minigame interface describes the behaviors of anything that can work as a Minigame in our world.
- * 
- * Minigames are like processes that run within the main process of the game. Once the Player decides to 
- * Run a minigame, the text commands are now piped into the Minigame and consumed there.
- * 
- * This means that Minigames need to be able to quit gracefully, returning an exit message. They cannot
- * grab control of the interface and never let it go.
- */
-
-
 public interface Minigame {
   /*
    * Run starts up the Minigame. It should return a String to announce its starting up; this may
    * be displayed back to the user. This is the only responsibility of this method.
-   * 
-   * For the example of CrazyChess, the Minigame might return "Welcome to CrazyChess! Let's get started!",
-   * then display the opening board and say "You go first! What's your move?"
-   * 
    */
   public String Run();
   
   
   /*
    * The "prompt" in getPrompt is what will be displayed in the chat with the user. 
-   * 
-   * While playing CrazyChess, the user might want to see a response like:
-   * 
-   * CrazyChess: "I resign! Do you want to play again? (y/n)"
-   * 
-   * the "CrazyChess" part of that line is the prompt. The game engine will handle adding it to the
-   * start of the line.
    */
   public String getPrompt();
   
@@ -85,10 +62,6 @@ public interface Minigame {
   /*
    * This is the entry point for commands to reach the minigame. This of this as the user input; the return
    * value is the output.
-   * 
-   * For example, in CrazyChess, expect to receive something like "B>e4" (Bishop to the square at e4).
-   * 
-   * The return value might be a string representing the board, with CrazyChess' move and bizarre messages.
    */
   public String Handle(String s);
   
@@ -96,10 +69,6 @@ public interface Minigame {
   
   /*
    * This sends control back to the main environment, along with one last message.
-   * 
-   * CrazyChess might return:
-   * 
-   * "Well, that was something! Thanks for playing!"
    */
   public String Exit();
 }
@@ -107,7 +76,7 @@ public interface Minigame {
 
 So, four methods. Two of them, Run() and Exit(), return Strings at the start and the end of the Minigame. (They could also be used to set up the game and clean it up, but not necessarily.) GetPrompt() is even simpler: It just returns the characters to put at the beginning of each response from the Minigame.
 
-It's Handle() that does all the work. It takes in a String and sends a String back. What happens in between is up to you: It can roll dice, query the internet, think up a bizarre chess move, whatever you want. The only constrain is: It has to be able to take in a String and return a String.
+It's Handle() that does all the work. It takes in a String and sends a String back. What happens in between is up to you: It can roll dice, query the internet, think up a bizarre chess move, whatever you want. The only constraint is: It has to be able to take in a String and return a String.
 
 Let's look at the code for the real TwentyQuestions implementation:
 
@@ -180,12 +149,15 @@ public class TwentyQuestions implements Minigame {
 }
 ```
 
-*For now*, all of this happens through Strings. There may come a day in which the main routine and Minigame message each other with objects, so that more information can be piped in and out. But for now we will rely on Strings.
+Try to spot the four methods (Run, GetPrompt, Handle and Exit) that are needed for TwentyQuestions to implement the Minigame interface. Because 20 Questions is a fairly simple game, we can get most of the game code into the Handle method. A more complex game would probably need Handle to call another private method. 
 
-Once we've written CrazyChess, we need to create a CrazyChessFactory class. This class returns information about the Minigame, information that never changes from one instance to the other. It also has a method that can return an instance of CrazyChess so the game can interact with it.
+### The MinigameFactory interface
 
-### The MinigameFactory interface:
+When we go to put a Minigame into a location, we can't put an instance of the game. That instance would already be running and have its own state, which we don't want. When we get to the Location, we want to be able to call a class that *produces* a Minigame when we need it.
 
+So each Minigame needs its own factory. To create one, make a class that implements the MinigameFactory interface. Here are the methods of that interface:
+
+```java
 > public String getName();
 
 > public String getFullName();
@@ -193,27 +165,32 @@ Once we've written CrazyChess, we need to create a CrazyChessFactory class. This
 > public String getDescription();
 
 > public Minigame newGame();
+```
 
-These methods never vary from one instance of the Minigame to another. This lets us retrieve information about the Minigame without having to make an instance of it. (Why not static methods? Interfaces cannot specify static methods, and we want to rely on interfaces.)
+That's four methods that all consume nothing and return Strings. Read the code for more details on what each one does.
 
-Let's look at some code for CrazyChessFactory:
+Here is the factory for 20 Questions:
 
-    public class CrazyChessFactory implements MinigameFactory
+```java
+package org.vashonsd.pirateship.minigame;
 
-    public String getName()  {
-        return "CrazyChess";
-    }
+public class TwentyQuestionsFactory implements MinigameFactory {
 
-    public String getFullName() {
-        return "Crazy Chess 2125: The Chess Game of the Future!";  
-    }
+	public String getName() {
+		return "20Q";
+	}
 
-    public String getDescription() {
-        return "A game of almost random chess, with commentary and insults.";
-    }
-	
-    public Minigame newGame() {
-        return new CrazyChess();
-    }
+	public String getFullName() {
+		return "Twenty Questions";
+	}
 
-The CrazyChessFactory is useful in advertising the CrazyChess service and, on the user's invocation, returning an instance of CrazyChess.
+	public String getDescription() {
+		return "I'll pick a number between 1 and 1,000. You have 20 questions to guess it.";
+	}
+
+	public Minigame newGame() {
+		return new TwentyQuestions();
+	}
+}
+```
+
