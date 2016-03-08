@@ -41,7 +41,8 @@ First, we will make a class called TwentyQuestions.java.
 
 Any Minigame has to implement the Minigame interface. Let's look at that interface:
 
-`package org.vashonsd.pirateship.minigame;
+```java
+package org.vashonsd.pirateship.minigame;
 
 /**
  * @author andy
@@ -101,7 +102,8 @@ public interface Minigame {
    * "Well, that was something! Thanks for playing!"
    */
   public String Exit();
-}`
+}
+```
 
 So, four methods. Two of them, Run() and Exit(), return Strings at the start and the end of the Minigame. (They could also be used to set up the game and clean it up, but not necessarily.) GetPrompt() is even simpler: It just returns the characters to put at the beginning of each response from the Minigame.
 
