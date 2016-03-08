@@ -41,8 +41,7 @@ First, we will make a class called TwentyQuestions.java.
 
 Any Minigame has to implement the Minigame interface. Let's look at that interface:
 
-`
-/**
+`/**
  * 
  */
 package org.vashonsd.pirateship.minigame;
@@ -57,14 +56,19 @@ package org.vashonsd.pirateship.minigame;
  * This means that Minigames need to be able to quit gracefully, returning an exit message. They cannot
  * grab control of the interface and never let it go.
  */
+
+
 public interface Minigame {
   /*
    * Run starts up the Minigame. It should return a String to announce its starting up; this may
-   * be displayed back to the user.
+   * be displayed back to the user. This is the only responsibility of this method.
    * 
+   * For the example of CrazyChess, the Minigame might return "Welcome to CrazyChess! Let's get started!",
+   * then display the opening board and say "You go first! What's your move?"
    * 
    */
   public String Run();
+  
   
   /*
    * The "prompt" in getPrompt is what will be displayed in the chat with the user. 
@@ -78,6 +82,8 @@ public interface Minigame {
    */
   public String getPrompt();
   
+  
+  
   /*
    * This is the entry point for commands to reach the minigame. This of this as the user input; the return
    * value is the output.
@@ -86,14 +92,23 @@ public interface Minigame {
    * 
    * The return value might be a string representing the board, with CrazyChess' move and bizarre messages.
    */
-  public String Request(String s);
+  public String Handle(String s);
+  
+  
   
   /*
    * This sends control back to the main environment, along with one last message.
+   * 
+   * CrazyChess might return:
+   * 
+   * "Well, that was something! Thanks for playing!"
    */
   public String Exit();
-}
-`
+}`
+
+So, four methods. Two of them, Run() and Exit(), return Strings at the start and the end of the Minigame. (They could also be used to set up the game and clean it up, but not necessarily.) GetPrompt() is even simpler: It just returns the characters to put at the beginning of each response from the Minigame.
+
+It's Handle() that does all the work. It takes in a String and sends a String back
 
 `package org.vashonsd.pirateship.minigame;
 
