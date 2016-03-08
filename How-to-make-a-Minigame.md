@@ -158,13 +158,13 @@ When we go to put a Minigame into a location, we can't put an instance of the ga
 So each Minigame needs its own factory. To create one, make a class that implements the MinigameFactory interface. Here are the methods of that interface:
 
 ```java
-> public String getName();
+public String getName();
 
-> public String getFullName();
+public String getFullName();
 
-> public String getDescription();
+public String getDescription();
 
-> public Minigame newGame();
+public Minigame newGame();
 ```
 
 That's four methods that all consume nothing and return Strings. Read the code for more details on what each one does.
@@ -194,3 +194,17 @@ public class TwentyQuestionsFactory implements MinigameFactory {
 }
 ```
 
+This advertises the Minigame to the player and has a method, `newGame()`, for producing an instance of it.
+
+## Testing your minigame
+There are a couple of other classes in the package that load up Minigames and run them (look at MinigameRuntime.java and MinigameRunner.java if you're curious). But to try out your Minigame, the one you should look at is in Registry.java.
+
+`Registry` is a class that keeps the list of Minigames available and produces that list, in String format, when needed. Here is the chunk of code where the Minigames live:
+
+```java
+	private void enrollMinigames() {
+		minigames.add(new TwentyQuestionsFactory());
+	}
+```
+
+That's it, that one line.
