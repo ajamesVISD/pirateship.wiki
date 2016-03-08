@@ -32,13 +32,14 @@ And we are back into our Location.
 
 So that is how the Minigame works from the user's perspective. Now let's make 20 Questions.
 
-## The Minigame interface
+## A sample Minigame: 20 Questions
 To make your Minigame available to the World, you need to create two files: the minigame itself, and the minigame factory. The minigame is the game; the factory is an object that can make an instance of the game. (We'll see why we need both shortly.)
 
 We want to be able to keep a list of the Minigames available
 
 First, we will make a class called TwentyQuestions.java.
 
+### The Minigame interface
 Any Minigame has to implement the Minigame interface. Let's look at that interface:
 
 ```java
@@ -51,21 +52,16 @@ public interface Minigame {
    */
   public String Run();
   
-  
   /*
    * The "prompt" in getPrompt is what will be displayed in the chat with the user. 
    */
   public String getPrompt();
-  
-  
   
   /*
    * This is the entry point for commands to reach the minigame. This of this as the user input; the return
    * value is the output.
    */
   public String Handle(String s);
-  
-  
   
   /*
    * This sends control back to the main environment, along with one last message.
@@ -196,7 +192,7 @@ public class TwentyQuestionsFactory implements MinigameFactory {
 
 This advertises the Minigame to the player and has a method, `newGame()`, for producing an instance of it.
 
-## Testing your minigame
+### Testing your minigame
 There are a couple of other classes in the package that load up Minigames and run them (look at MinigameRuntime.java and MinigameRunner.java if you're curious). But to try out your Minigame, the one you should look at is in Registry.java.
 
 `Registry` is a class that keeps the list of Minigames available and produces that list, in String format, when needed. Here is the chunk of code where the Minigames live:
@@ -208,3 +204,12 @@ There are a couple of other classes in the package that load up Minigames and ru
 ```
 
 That's it, that one line.
+
+To conduct the test, run the "MinigameRunner.java" file. It will take care of the rest.
+
+## Quick Summary
+To make a Minigame, you need to:
+* Create a class that implements the Minigame interface;
+* Create a class that implements the MinigameFactory interface;
+* Add a line to the `enrollMinigame()` method in the Registry.java class;
+* Run the MinigameRunner.java class.
