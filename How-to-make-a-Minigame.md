@@ -37,7 +37,7 @@ To make your Minigame available to the World, you need to create two files: the 
 
 We want to be able to keep a list of the Minigames available
 
-First, we will make a class called TwentyQuestions.java.
+First, we will make a class called `TwentyQuestions.java`.
 
 ### The Minigame interface
 Any Minigame has to implement the Minigame interface. Let's look at that interface:
@@ -70,9 +70,9 @@ public interface Minigame {
 }
 ```
 
-So, four methods. Two of them, Run() and Exit(), return Strings at the start and the end of the Minigame. (They could also be used to set up the game and clean it up, but not necessarily.) GetPrompt() is even simpler: It just returns the characters to put at the beginning of each response from the Minigame.
+So, four methods. Two of them, `Run()` and `Exit()`, return Strings at the start and the end of the Minigame. (They could also be used to set up the game and clean it up, but not necessarily.) `GetPrompt()` is even simpler: It just returns the characters to put at the beginning of each response from the Minigame.
 
-It's Handle() that does all the work. It takes in a String and sends a String back. What happens in between is up to you: It can roll dice, query the internet, think up a bizarre chess move, whatever you want. The only constraint is: It has to be able to take in a String and return a String.
+It's `Handle()` that does all the work. It takes in a String and sends a String back. What happens in between is up to you: It can roll dice, query the internet, think up a bizarre chess move, whatever you want. The only constraint is: It has to be able to take in a String and return a String.
 
 Let's look at the code for the real TwentyQuestions implementation:
 
@@ -145,7 +145,7 @@ public class TwentyQuestions implements Minigame {
 }
 ```
 
-Try to spot the four methods (Run, GetPrompt, Handle and Exit) that are needed for TwentyQuestions to implement the Minigame interface. Because 20 Questions is a fairly simple game, we can get most of the game code into the Handle method. A more complex game would probably need Handle to call another private method. 
+Try to spot the four methods (`Run()`, `GetPrompt()`, `Handle()` and `Exit()`) that are needed for TwentyQuestions to implement the Minigame interface. Because 20 Questions is a fairly simple game, we can get most of the game code into the Handle method. A more complex game would probably need `Handle()` to call another private method. 
 
 ### The MinigameFactory interface
 
@@ -193,7 +193,7 @@ public class TwentyQuestionsFactory implements MinigameFactory {
 This advertises the Minigame to the player and has a method, `newGame()`, for producing an instance of it.
 
 ### Testing your minigame
-There are a couple of other classes in the package that load up Minigames and run them (look at MinigameRuntime.java and MinigameRunner.java if you're curious). But to try out your Minigame, the one you should look at is in Registry.java.
+There are a couple of other classes in the package that load up Minigames and run them (look at `MinigameRuntime.java` and `MinigameRunner.java` if you're curious). But to try out your Minigame, the one you should look at is in `Registry.java`.
 
 `Registry` is a class that keeps the list of Minigames available and produces that list, in String format, when needed. Here is the chunk of code where the Minigames live:
 
@@ -205,11 +205,11 @@ There are a couple of other classes in the package that load up Minigames and ru
 
 That's it, that one line.
 
-To conduct the test, run the "MinigameRunner.java" file. It will take care of the rest.
+To conduct the test, run the `MinigameRunner.java` file. It will take care of the rest.
 
 ## Quick Summary
 To make a Minigame, you need to:
 * Create a class that implements the Minigame interface;
 * Create a class that implements the MinigameFactory interface;
-* Add a line to the `enrollMinigame()` method in the Registry.java class;
-* Run the MinigameRunner.java class.
+* Add a line to the `enrollMinigame()` method in the `Registry.java` class;
+* Run the `MinigameRunner.java` class.
