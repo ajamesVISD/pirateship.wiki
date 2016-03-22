@@ -8,19 +8,19 @@ Example:
 
 The router grabs the `examine` process and goes looking for a direct object. It scans through all the objects in the room and finds `book`. If the book includes `examine` among the processes it can take part in, then the router constructs this Handler:
 
-subject: player
-process: `examine`
-object: book
+* subject: player
+* process: `examine`
+* object: book
 
 In fact, it's not quite so simple. We don't simply attach the user to the Handler; we attach a representation of the user's state. And a representation of the direct object's state. And a representation of the location's state. 
 
 So now:
 
-subject: player
-subjectState: player.playerState
-process: `examine`
-object: book
-objectState: book.objectState
+* subject: player
+* subjectState: player.playerState
+* process: `examine`
+* object: book
+* objectState: book.objectState
 
 Why such an enormous construct, just to get the result of examining a book? Why not just tell the main process of the game engine that when the user types "examine [object]" just fetch the description of [object] and print it to the screen?
 
