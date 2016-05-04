@@ -1,3 +1,16 @@
+First of all, for every player there is a different list of commands available at any given time. Of course, this changes in context. Who can eat a baguette in a room without a baguette? But also we may want to change commands per player. A player with a portable microwave can microwave a baguette; a player without one cannot.
+
+So the game engine expects the player to be able to return this list of available commands. We will talk in a moment about how to figure this list of commands per player in context. For now, just assume we magically possess the list we need.
+
+What are these commands? How does the game engine invoke them? Let's think this through slowly, using `eat baguette` as an example.
+
+Assume we have a way of delivering a command to the game engine, along with the id of the player who sent it. Here is what happens:
+
+* The game engine fetches the list of available commands from the user.
+* The game engine uses the list, first to find the direct object (`baguette`), or target of the 
+
+
+
 The user types a command, with arguments trailing after it.
 
 Every one of the user's commands needs a matching process that can handle it. Once the router matches the user's command to a process, it makes a Handler object which matches the user, the running process, and a direct object for the process.
