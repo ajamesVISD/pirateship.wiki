@@ -51,15 +51,15 @@ Our Baguette class so far:
 ```java
 public class Baguette extends Actor {
 
-public Baguette() {
-    super("baguette", "This baguette looks delicious.", "You see a baguette.");
-    setUp();
-}
+    public Baguette() {
+        super("baguette", "This baguette looks delicious.", "You see a baguette.");
+        setUp();
+    }
 	
-public Baguette(String name, String description, String splash) {
-    super(name, description, splash);
-    setUp();
-}
+    public Baguette(String name, String description, String splash) {
+        super(name, description, splash);
+        setUp();
+    }
 
 }
 ```
