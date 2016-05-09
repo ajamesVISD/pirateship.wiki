@@ -4,14 +4,15 @@ In this model, the nouns carry with them the set of verbs that can be performed 
 
 When we parse an incoming message, the parser looks through a list of the actors that may be able to handle that message. When it finds that actor, is snips off the rest of the sentence (the "verb"), then sends that rest to the actor's handle method:
 
-    public Response handle(Request req) {
-		String verb = req.getVerb();
-		if (commands.containsKey(verb)) {
-			return commands.get(verb).execute(this, req.getFrom());
-		} else {
-			return new Response(defaultResponse(verb));
-		}
-	}
-
+````java
+public Response handle(Request req) {
+    String verb = req.getVerb();
+        if (commands.containsKey(verb)) {
+	    return commands.get(verb).execute(this, req.getFrom());
+	    } else {
+		return new Response(defaultResponse(verb));
+	    }
+}
+```
 
 
