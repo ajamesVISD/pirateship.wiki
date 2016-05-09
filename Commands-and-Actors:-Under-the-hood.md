@@ -7,11 +7,11 @@ When we parse an incoming message, the parser looks through a list of the actors
 ````java
 public Response handle(Request req) {
     String verb = req.getVerb();
-        if (commands.containsKey(verb)) {
-	    return commands.get(verb).execute(this, req.getFrom());
-	    } else {
-		return new Response(defaultResponse(verb));
-	    }
+    if (commands.containsKey(verb)) {
+	return commands.get(verb).execute(this, req.getFrom());
+	} else {
+	    return new Response(defaultResponse(verb));
+    }
 }
 ```
 
