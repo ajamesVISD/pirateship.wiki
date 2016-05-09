@@ -101,7 +101,7 @@ public class Baguette extends Actor {
     }
 
     protected void checkHealth() {
-	if (health < 0) {
+        if (health < 0) {
 	    this.name = "baguette crumbs";
 	    this.description = "What once was a delicious baguette.";
 	}
