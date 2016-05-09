@@ -39,3 +39,28 @@ There's not much going on here, but what is there is important. The `commands` H
 
 Very important: **Every subclass of Actor must call on this constructor by calling `super(name, decription, splash)` right away.** Without this call, your subclass will not work and the game will throw errors.
 
+Notice that our Baguette constructor calls the same three values for every baguette no matter what. This may be okay. On the other hand, we may want to decide on a different way to describe our baguette, or this particular baguette. So we overload the constructor. We can do this, as long as that overloaded version also calls on super():
+
+```java
+public Baguette(String name, String description, String splash) {
+    super(name, description, splash);
+}
+```
+
+Our Baguette class so far:
+
+```java
+public class Baguette extends Actor {
+
+public Baguette() {
+    super("baguette", "This baguette looks delicious.", "You see a baguette.");
+    setUp();
+}
+	
+public Baguette(String name, String description, String splash) {
+    super(name, description, splash);
+    setUp();
+}
+```
+
+}
