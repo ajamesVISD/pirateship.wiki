@@ -73,3 +73,45 @@ protected void setUp() {
     this.health = maxHealth;
 }
 ```
+
+Then have both constructors call on setUp(). This will be important when we start adding Commands to the baguette; we don't want one constructor enrolling commands, and another not, or enrolling different commands. So now we have our Baguette class built. Just for fun, let's include some methods that will be helpful when we want to eat our baguette:
+
+```java
+public class Baguette extends Actor {
+	
+    public Baguette() {
+        super("baguette", "baguette", "This baguette looks delicious.", "You see a baguette.");
+	    setUp();
+	}
+		
+    public Baguette(String name, String description, String splash) {
+	super(name, "baguette", description, splash);
+	setUp();
+    }
+		
+    protected void setUp() {
+	this.maxHealth = 20;
+	this.health = maxHealth;
+    }
+
+    @Override
+    public void changeHealth(int n) {
+	this.health += n;
+	checkHealth();
+    }
+
+    protected void checkHealth() {
+	if (health < 0) {
+	    this.name = "baguette crumbs";
+	    this.description = "What once was a delicious baguette.";
+	}
+	if (health < 20) {
+	    this.name = "a half-eaten baguette";
+	    this.description = "A baguette. It is half-eaten.";
+	}
+	if (health > maxHealth) {
+	    health = maxHealth;
+	}
+    }
+}
+```
