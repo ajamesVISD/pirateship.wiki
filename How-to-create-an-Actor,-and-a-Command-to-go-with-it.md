@@ -127,6 +127,51 @@ public class Examine extends Command {
 
 	public Examine() {
 		super();
+	}
+
+	@Override
+	public Response execute(Actor i, Player from) {
+	}
+}
+```
+
+Not much going on here. Just as with the Actor sub-classes, we must call on super() in the constructor here if everything else is going to work.
+
+In a moment we'll attach this command to the baguette so that all baguettes are examine-able. But first, we must do two important tasks: We must add some keywords for this command, and we must write what the command does.
+
+First, to add keywords, use the addKeyword(String s) method and put these calls in the constructor. Let's add:
+
+```java
+	public Examine() {
+		super();
+		this.addKeyword("examine");
+		this.addKeyword("look at");
+	}
+```
+
+This means that "examine ____" and "look at ____" will get the same result.
+
+Now we must set up the `execute()` method. When it is time to examine the baguette, this method will be handed two objects to act on: the Player who is doing the examining, and the Baguette instance which is being examined. This is how all Commands' `execute()` method will be called: With the player that issued the command, and the object being acted on.
+
+`Execute()` is expected to return a Response, which is a type that is in the Interactions package. So make a new Response, then set its text to whatever you want. In this case, we'll set it to the description of the baguette in question:
+
+```java
+	public Response execute(Actor obj, Player player) {
+		Response r = new Response();
+		r.setText(obj.getDescription());
+		return r;
+	}
+```
+
+We didn't even need the Player that time. Other commands that heal the player, or give the player an object, or need the player's name, will have that object so it can call its public methods (example in a moment).
+
+Now, we can `Examine`:
+
+```java
+public class Examine extends Command {
+
+	public Examine() {
+		super();
 		this.addKeyword("examine");
 		this.addKeyword("look at");
 	}
