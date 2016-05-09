@@ -35,7 +35,7 @@ protected String handleOtherwise(String verb) {
 }
 ```
 
-You can override this to handle specific interactions that may not work well with reusable commands. The Minigame class does this quite a bit, for example. This doesn't mean you can't register common commands; you can. It does mean that when it falls through that list of common commands, it relies on handleOtherwise.
+You can override this to handle specific interactions that may not work well with reusable commands. The MinigameEngine class does this quite a bit, for example. This doesn't mean you can't register common commands; you can. It does mean that when it falls through that list of common commands, it relies on handleOtherwise.
 
 If you do override this method, be sure to provide a default Response, just in case someone tries to `examnie` your object. Feel free to use the above, or get fancy if you like: "A cat such as myself would never " + verb + ", you ridiculous person." For example.
 
