@@ -115,3 +115,27 @@ public class Baguette extends Actor {
     }
 }
 ```
+
+### You can examine your baguette and eat it, too
+
+We want to examine this baguette. This method is already written for you, but just for kicks, let's pretend it isn't.
+
+Commands live in the commands package. They extend the Command class. So let's do it this way:
+
+```java
+public class Examine extends Command {
+
+	public Examine() {
+		super();
+		this.addKeyword("examine");
+		this.addKeyword("look at");
+	}
+
+	@Override
+	public Response execute(Actor i, Player from) {
+		Response r = new Response();
+		r.setText(i.getDescription());
+		return r;
+	}
+}
+```
