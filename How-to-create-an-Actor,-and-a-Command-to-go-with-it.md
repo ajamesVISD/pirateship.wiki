@@ -5,7 +5,9 @@ We're going to make something that can be a part of our world, and we're going t
 Let's say we want to make a baguette. We want to be able to do the following:
 
 `eat baguette
+
 admire baguette
+
 examine baguette
 `
 
@@ -35,4 +37,5 @@ public Actor(String name, String description, String splash) {
 
 There's not much going on here, but what is there is important. The `commands` HashMap and `inventory` object are part of the engine. Every Actor in the world must have a name, description and splashText (the text you read when you first meet this Actor).
 
-**Every subclass of Actor must call on this constructor by calling `super(name, decription, splash) right away.**
+Very important: **Every subclass of Actor must call on this constructor by calling `super(name, decription, splash)` right away.** Without this call, your subclass will not work and the game will throw errors.
+
