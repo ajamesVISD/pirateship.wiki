@@ -4,12 +4,11 @@ We're going to make something that can be a part of our world, and we're going t
 
 Let's say we want to make a baguette. We want to be able to do the following:
 
-`eat baguette
+    eat baguette
 
-admire baguette
+    admire baguette
 
-examine baguette
-`
+    examine baguette
 
 We'll get to the commands in a moment. First we create a Baguette class, which will extend the basic Actor class:
 
@@ -61,6 +60,6 @@ public Baguette(String name, String description, String splash) {
     super(name, description, splash);
     setUp();
 }
-```
 
 }
+```
