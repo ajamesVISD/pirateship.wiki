@@ -82,22 +82,22 @@ public class Baguette extends Actor {
     public Baguette() {
         super("baguette", "baguette", "This baguette looks delicious.", "You see a baguette.");
 	    setUp();
-	}
+    }
 		
     public Baguette(String name, String description, String splash) {
-	super(name, "baguette", description, splash);
-	setUp();
+        super(name, "baguette", description, splash);
+        setUp();
     }
 		
     protected void setUp() {
-	this.maxHealth = 20;
-	this.health = maxHealth;
+        this.maxHealth = 20;
+        this.health = maxHealth;
     }
 
     @Override
     public void changeHealth(int n) {
-	this.health += n;
-	checkHealth();
+        this.health += n;
+        checkHealth();
     }
 
     protected void checkHealth() {
