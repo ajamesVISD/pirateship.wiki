@@ -184,3 +184,58 @@ public class Examine extends Command {
 	}
 }
 ```
+
+Just to beat this to death, now we have a Command object that, when we attach it to an Actor, will cause that Actor to answer to "examine [Actor]" or "look at [Actor]" by returning the Actor's description. 
+
+So now let's put it on the baguette.
+
+### The final wiring
+
+Remember that we decided to have two ways to create a baguette. For that reason, we made a method they hold in common, `setUp()`. In that method we will enroll the Examine method:
+
+```java
+public class Baguette extends Actor {
+	
+    public Baguette() {
+        super("baguette", "baguette", "This baguette looks delicious.", "You see a baguette.");
+	    setUp();
+    }
+		
+    public Baguette(String name, String description, String splash) {
+        super(name, "baguette", description, splash);
+        setUp();
+    }
+		
+    protected void setUp() {
+        this.maxHealth = 20;
+        this.health = maxHealth;
+        enrollCommand(new Examine());
+    }
+
+    @Override
+    public void changeHealth(int n) {
+        this.health += n;
+        checkHealth();
+    }
+
+    protected void checkHealth() {
+        if (health < 0) {
+	    this.name = "baguette crumbs";
+	    this.description = "What once was a delicious baguette.";
+	}
+	if (health < 20) {
+	    this.name = "a half-eaten baguette";
+	    this.description = "A baguette. It is half-eaten.";
+	}
+	if (health > maxHealth) {
+	    health = maxHealth;
+	}
+    }
+}
+```
+
+The `enrollCommand()` method ensures that "examine" and "look at" are in the baguette's dictionary, so the baguette will respond the them as the Command described.
+
+How would we Eat a baguette?
+
+For the moment, this is an exercise to be finished. Let's see.
